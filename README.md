@@ -10,10 +10,10 @@ A SwiftUI design system: theme tokens and reusable components to keep apps visua
 
 - **`AnvyxTheme`** — reactive color, spacing, radius, typography, motion and haptics tokens injected through the SwiftUI environment. Rebrand in one line.
 - **Typography** — Dynamic-Type-aware font tokens with a custom-font family and runtime `FontRegistrar`.
-- **Motion and layout** — motion tokens that honour Reduce Motion, plus `AdaptiveLayout`, `AdaptiveStack` and `.readableWidth()` for compact and regular widths.
+- **Motion and layout** — motion tokens that honor Reduce Motion, plus `AdaptiveLayout`, `AdaptiveStack` and `.readableWidth()` for compact and regular widths.
 - **Button styles** — `.primary` and `.secondary`.
 - **Components** — `Card`, `LoadingOverlay`, `Toast`, `AsyncButton`, `EmptyStateView` (built on `ContentUnavailableView`), `Badge`, `Chip`, `PagedView`, `.cardStyle()`, and a `.shimmering()` skeleton modifier.
-- **`Color(hex:)`** and **`Color(validatingHex:)`** — hex string initializers (RGB / RGBA); the validating one fails on malformed input.
+- **`Color(hex:)`** and **`Color(validatingHex:)`** — hex string initializers (RGB and RGBA). `Color(validatingHex:)` fails when the input is malformed.
 
 > Built for iOS 17+ to use the latest SwiftUI APIs.
 
@@ -23,7 +23,7 @@ A SwiftUI design system: theme tokens and reusable components to keep apps visua
 .package(url: "https://github.com/anvyxhq/DesignSystem.git", branch: "main")
 ```
 
-> The latest tagged release predates the current `Anvyx*` module names, so depend on `main` until the next tagged release.
+> The latest tagged release uses the old module names, not the `Anvyx*` names. Use the `main` branch until the next tagged release.
 
 ## Usage
 
@@ -48,7 +48,7 @@ content.loadingOverlay(isPresented: isLoading, message: "Processing…")
 // Toast
 content.toast($toast)   // @State private var toast: Toast?
 
-// Motion that honours Reduce Motion
+// Motion that honors Reduce Motion
 content.themedAnimation(\.standard, value: isExpanded)
 
 // Layout that adapts to compact and regular widths
